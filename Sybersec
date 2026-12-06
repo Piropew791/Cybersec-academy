@@ -1,0 +1,350 @@
+```html
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SecForge Academy — Interactive Cybersecurity Course & Labs</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            canvas: '#070b12',
+            panel: '#0d1420',
+            panelAlt: '#121b2b',
+            cyber: '#10b981',
+            cyberBright: '#34d399',
+            cyanSec: '#06b6d4',
+            amberSec: '#f59e0b',
+            roseSec: '#f43f5e',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      color-scheme: dark;
+    }
+    body {
+      background-color: #070b12;
+      color: #e2e8f0;
+      font-family: 'Inter', system-ui, sans-serif;
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(16, 185, 129, 0.08), transparent 36%),
+        radial-gradient(circle at 85% 18%, rgba(6, 182, 212, 0.07), transparent 34%);
+    }
+    code, pre, .font-mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    /* Custom subtle scrollbars */
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #090f18;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1e293b;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #334155;
+    }
+    .grid-pattern {
+      background-size: 28px 28px;
+      background-image:
+        linear-gradient(to right, rgba(148, 163, 184, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.04) 1px, transparent 1px);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-emerald-500/30 selection:text-emerald-200">
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-40 border-b border-slate-800/90 bg-canvas/90 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <!-- Brand -->
+      <div class="flex items-center gap-3 min-w-0">
+        <button id="brandHomeBtn" type="button" class="flex items-center gap-2.5 text-left group focus:outline-none">
+          <div class="w-9 h-9 rounded-xl bg-emerald-500/15 border border-emerald-400/40 flex items-center justify-center text-emerald-400 shadow-sm group-hover:border-emerald-300 transition">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l7 4v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V7l7-4z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9.5 12.5l2 2 3.5-4" />
+            </svg>
+          </div>
+          <div class="truncate">
+            <div class="flex items-center gap-2">
+              <span class="font-bold tracking-tight text-white text-sm sm:text-base">SecForge</span>
+              <span class="hidden sm:inline-flex items-center px-1.5 py-0.5 text-[10px] font-mono font-semibold rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+                v2.4 LABS
+              </span>
+            </div>
+            <p class="text-[11px] text-slate-400 truncate hidden md:block">Defensive & Offensive Foundations Course</p>
+          </div>
+        </button>
+      </div>
+
+      <!-- Primary View Switcher -->
+      <nav aria-label="Primary Views" class="flex items-center gap-1 sm:gap-1.5 bg-panel border border-slate-800/90 p-1 rounded-xl">
+        <button data-nav="course" type="button" class="nav-btn px-2.5 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition flex items-center gap-1.5">
+          <svg class="w-4 h-4 hidden sm:block" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+          </svg>
+          <span>Curriculum</span>
+        </button>
+        <button data-nav="labs" type="button" class="nav-btn px-2.5 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition flex items-center gap-1.5">
+          <svg class="w-4 h-4 hidden sm:block" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+          </svg>
+          <span>Hands-On Labs</span>
+        </button>
+        <button data-nav="dashboard" type="button" class="nav-btn px-2.5 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition flex items-center gap-1.5">
+          <svg class="w-4 h-4 hidden sm:block" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+          </svg>
+          <span>Progress</span>
+        </button>
+      </nav>
+
+      <!-- Compact Overall Progress Pill -->
+      <div class="hidden lg:flex items-center gap-3 bg-panel border border-slate-800/90 px-3.5 py-1.5 rounded-xl">
+        <div class="text-right">
+          <div class="text-[11px] font-mono text-slate-400">MASTERY</div>
+          <div id="headerMasteryPct" class="text-xs font-bold text-emerald-400 font-mono">0%</div>
+        </div>
+        <div class="w-24 h-2 bg-slate-800 rounded-full overflow-hidden">
+          <div id="headerMasteryBar" class="h-full bg-gradient-to-r from-emerald-500 to-cyan-400 rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Notification Toast Banner (replaces alert()) -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm pointer-events-none"></div>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+    <!-- ==================== VIEW 1: CURRICULUM & LESSONS ==================== -->
+    <section id="view-course" class="space-y-6">
+      <!-- Hero / Course Overview Strip -->
+      <div class="rounded-2xl border border-slate-800/90 bg-panel grid-pattern p-5 sm:p-7 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+        <div class="space-y-2.5 max-w-2xl">
+          <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs font-mono">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            5 MODULES • 15 LESSONS • 6 INTERACTIVE LABS
+          </div>
+          <h1 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+            Practical Cybersecurity &amp; Defense Engineering
+          </h1>
+          <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+            Master networking protocols, Linux command-line forensics, web application flaws, SOC log triage, and host hardening—paired with browser-runnable security sandboxes.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-3 gap-3 sm:gap-4 shrink-0">
+          <div class="rounded-xl bg-canvas/85 border border-slate-800 p-3.5 text-center">
+            <div id="statLessonsDone" class="text-xl sm:text-2xl font-bold font-mono text-emerald-400">0/15</div>
+            <div class="text-[11px] text-slate-400 mt-0.5">Lessons</div>
+          </div>
+          <div class="rounded-xl bg-canvas/85 border border-slate-800 p-3.5 text-center">
+            <div id="statLabsDone" class="text-xl sm:text-2xl font-bold font-mono text-cyan-400">0/6</div>
+            <div class="text-[11px] text-slate-400 mt-0.5">Labs Solved</div>
+          </div>
+          <div class="rounded-xl bg-canvas/85 border border-slate-800 p-3.5 text-center">
+            <div id="statQuizAvg" class="text-xl sm:text-2xl font-bold font-mono text-amber-400">0%</div>
+            <div class="text-[11px] text-slate-400 mt-0.5">Quiz Score</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Curriculum Grid: Module Sidebar + Active Lesson Reader & Quiz -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Left Sidebar: Search/Filter + Modules & Lessons -->
+        <aside class="lg:col-span-4 space-y-3">
+          <div class="flex items-center justify-between px-1">
+            <h2 class="text-xs font-mono uppercase tracking-wider text-slate-400 font-semibold">Course Modules</h2>
+            <span class="text-xs font-mono text-slate-500">Click a lesson to study</span>
+          </div>
+          <div class="rounded-2xl border border-slate-800/90 bg-panel p-3 space-y-2.5">
+            <div class="relative">
+              <input id="curriculumSearchInput" type="search" placeholder="Search lessons, topics, or labs..." aria-label="Search lessons or labs" class="w-full pl-9 pr-8 py-2 rounded-xl bg-canvas border border-slate-700 focus:border-emerald-400 focus:outline-none text-xs sm:text-sm text-white placeholder-slate-500" />
+              <svg class="w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z" />
+              </svg>
+              <button id="clearCurriculumSearchBtn" type="button" title="Clear search" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-xs font-mono text-slate-400 hover:text-white">✕</button>
+            </div>
+            <div id="curriculumSearchResults" class="hidden space-y-1.5 max-h-64 overflow-y-auto pt-1 border-t border-slate-800/80"></div>
+          </div>
+          <div id="moduleAccordion" class="space-y-2.5"></div>
+        </aside>
+
+        <!-- Right Column: Active Lesson Reader + Study Notes + Quiz -->
+        <div class="lg:col-span-8 space-y-6">
+          <article id="lessonReader" class="rounded-2xl border border-slate-800/90 bg-panel p-5 sm:p-7 space-y-6"></article>
+          <section id="lessonNotesCard" class="rounded-2xl border border-slate-800/90 bg-panel p-5 sm:p-7 space-y-3"></section>
+          <section id="lessonQuizCard" class="rounded-2xl border border-slate-800/90 bg-panel p-5 sm:p-7 space-y-5"></section>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: HANDS-ON SIMULATED LABS ==================== -->
+    <section id="view-labs" class="hidden space-y-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-800/90 pb-5">
+        <div>
+          <div class="text-xs font-mono uppercase tracking-wider text-cyan-400 font-semibold mb-1">
+            Simulated Cyber Ranges &amp; Tooling
+          </div>
+          <h1 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+            Built-In Hands-On Security Projects
+          </h1>
+          <p class="text-sm text-slate-400 mt-1 max-w-2xl">
+            Complete each guided challenge using the interactive analysis tools below. Check off objectives, use progressive hints if stuck, and mark each lab complete to unlock course mastery.
+          </p>
+        </div>
+
+        <!-- Lab Selector Tabs -->
+        <div id="labTabBar" class="flex flex-wrap gap-2"></div>
+      </div>
+
+      <!-- Active Lab Workspace -->
+      <div id="labWorkspace" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start"></div>
+    </section>
+
+    <!-- ==================== VIEW 3: PROGRESS & ANALYTICS DASHBOARD ==================== -->
+    <section id="view-dashboard" class="hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-800/90 pb-5">
+        <div>
+          <div class="text-xs font-mono uppercase tracking-wider text-emerald-400 font-semibold mb-1">
+            Local Storage Telemetry
+          </div>
+          <h1 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+            Your Learning Progress &amp; Readiness
+          </h1>
+          <p class="text-sm text-slate-400 mt-1">
+            All progress, quiz scores, and lab checklists are saved automatically in your browser (<code class="text-emerald-300">localStorage</code>).
+          </p>
+        </div>
+        <div class="flex items-center gap-2.5">
+          <button id="exportProgressBtn" type="button" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-panel border border-slate-700 hover:border-cyan-400/60 text-slate-200 transition">
+            Copy Summary
+          </button>
+          <button id="resetProgressBtn" type="button" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-rose-500/10 border border-rose-500/40 hover:bg-rose-500/20 text-rose-300 transition">
+            Reset Progress
+          </button>
+        </div>
+      </div>
+
+      <!-- KPI Cards -->
+      <div id="dashboardKpis" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+
+      <!-- Module Breakdown + Lab Status -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-7 rounded-2xl border border-slate-800/90 bg-panel p-5 sm:p-6 space-y-4">
+          <div class="flex items-center justify-between">
+            <h2 class="text-base font-bold text-white">Module Completion &amp; Quiz Performance</h2>
+            <span class="text-xs font-mono text-slate-400">5 Core Domains</span>
+          </div>
+          <div id="dashboardModules" class="space-y-4"></div>
+        </div>
+
+        <div class="lg:col-span-5 rounded-2xl border border-slate-800/90 bg-panel p-5 sm:p-6 space-y-4">
+          <div class="flex items-center justify-between">
+            <h2 class="text-base font-bold text-white">Hands-On Lab Checkpoints</h2>
+            <span class="text-xs font-mono text-cyan-400">6 Practical Labs</span>
+          </div>
+          <div id="dashboardLabs" class="space-y-3"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-slate-800/80 bg-canvas/80 py-5 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500 font-mono">
+      <span>SecForge Academy • Simulated Defensive &amp; Offensive Training Environment</span>
+      <span>Safe Local Sandbox • Zero External Telemetry</span>
+    </div>
+  </footer>
+
+  <script>
+    // =========================================================================
+    // 1. CURRICULUM DATA (5 Modules, 15 Lessons, Interactive Quizzes)
+    // =========================================================================
+    const COURSE_MODULES = [
+      {
+        id: 'mod-net',
+        code: 'MOD-01',
+        title: 'Networking & TCP/IP',
+        level: 'Foundations',
+        accent: 'emerald',
+        summary: 'Understand packet flow, ports, DNS resolution, TLS handshakes, and how attackers pivot across networks.',
+        lessons: [
+          {
+            id: 'net-1',
+            title: 'OSI vs. TCP/IP & The 3-Way Handshake',
+            duration: '12 min',
+            labId: 'lab-net-logs',
+            keyTakeaway: 'TCP establishes reliability via SYN → SYN-ACK → ACK before application data flows, while UDP trades guaranteed delivery for speed.',
+            paragraphs: [
+              'Every network investigation starts with knowing where traffic lives. While the 7-layer OSI model helps categorize security controls (firewalls on L3/L4, WAFs on L7), real internet traffic runs on the practical 4-layer TCP/IP stack: Link, Internet, Transport, and Application.',
+              'Connection-oriented TCP begins with a three-way handshake: the client sends SYN, the server responds with SYN-ACK, and the client replies with ACK. Security analysts watch for half-open SYN floods, unexpected outbound ports (like 4444 or high ephemeral ports), and abnormal retransmissions that signal scanning or blocked C2 traffic.'
+            ],
+            commandExample: `# Inspect active TCP/UDP sockets and listening services\nss -tulnp\n# Trace path & latency to a target host\ntraceroute -n 1.1.1.1`,
+            checklist: [
+              'Differentiate stateless UDP traffic from stateful TCP handshakes.',
+              'Identify which TCP/IP layer handles IP addressing vs. port multiplexing.',
+              'Spot suspicious non-standard ports in connection tables.'
+            ],
+            quiz: {
+              question: 'During a standard TCP three-way handshake, what is the exact sequence of flags exchanged between client and server?',
+              options: [
+                'FIN → FIN-ACK → ACK',
+                'SYN → SYN-ACK → ACK',
+                'ACK → PSH → RST',
+                'SYN → RST → SYN-ACK'
+              ],
+              correctIndex: 1,
+              explanation: 'A TCP session opens with Client → SYN → Server, Server → SYN-ACK → Client, and Client → ACK → Server.'
+            }
+          },
+          {
+            id: 'net-2',
+            title: 'DNS Mechanics, Poisoning & Tunneling',
+            duration: '14 min',
+            labId: 'lab-phish-forensics',
+            keyTakeaway: 'DNS translates names to IPs—and because it often traverses port 53 UDP, attackers abuse typosquatting, spoofing, and DNS tunneling.',
+            paragraphs: [
+              'Domain Name System (DNS) lookups happen before almost every web or email connection. Attackers exploit trust in DNS through lookalike domains (typosquatting), stale cache poisoning, and DNS tunneling—encoding stolen data or command-and-control instructions inside subdomain queries.',
+              'Defenders monitor DNS logs for high-entropy long subdomains, spikes in TXT/NULL record queries, newly registered domains, and clients bypassing internal resolvers to query external DNS servers directly.'
+            ],
+            commandExample: `# Query A, MX, and TXT records for a domain\ndig +noall +answer example.com ANY\n# Check local DNS resolver configuration\ncat /etc/resolv.conf`,
+            checklist: [
+              'Explain how A, AAAA, MX, and TXT records serve distinct purposes.',
+              'Recognize lookalike/homograph domains in suspicious links.',
+              'Identify why high-frequency long TXT queries can indicate DNS tunneling.'
+            ],
+            quiz: {
+              question: 'Which anomaly in DNS logs is a classic indicator of potential DNS tunneling?',
+              options: [
+                'Repeatedly querying long, high-entropy subdomains with frequent TXT responses',
+                'Receiving an HTTP 404 status code on port 80',
+                'Using DHCP to renew a local IPv4 lease',
+                'Enabling SPF and DMARC on a mail domain'
+              ],
+              correctIndex: 0,
+              explanation: 'DNS tunneling encodes payloads into subdomain labels and exfiltrates or receives data via DNS queries/responses such as TXT records.'
+            }
+          },
+          {
+            id: 'net-3',
+            title: 'TLS, Certificates & 
